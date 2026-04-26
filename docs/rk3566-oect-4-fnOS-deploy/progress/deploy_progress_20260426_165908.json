@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-04-26T16:59:00.954539",
+    "step": "部署开始",
+    "status": "INFO",
+    "details": "开始RK3566部署流程"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:01.586594",
+    "step": "构建镜像",
+    "status": "INFO",
+    "details": "开始构建Docker镜像"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:08.035364",
+    "step": "构建镜像",
+    "status": "SUCCESS",
+    "details": "Docker镜像构建成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:08.036361",
+    "step": "保存镜像",
+    "status": "INFO",
+    "details": "开始保存Docker镜像"
+  }
+]

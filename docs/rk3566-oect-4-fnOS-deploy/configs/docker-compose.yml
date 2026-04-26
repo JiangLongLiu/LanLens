@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  lanlens:
+    image: lanlens:rK3566
+    container_name: lanlens
+    restart: unless-stopped
+    ports:
+      - "26565:7765"  # 后端API端口（映射到容器内的7765端口）
+      - "26563:3000"  # 前端开发服务器端口 (如果需要)
+    volumes:
+      - ./data:/data  # 数据库和数据文件（匹配Dockerfile中的VOLUME定义）
+      - ./config:/app/backend/config  # 配置文件
+      - /var/run/docker.sock:/var/run/docker.sock  # 用于监控其他容器 (可选)
+    environment:
+      - DB_PATH=/data/lanlens.db
+      - SECRET_KEY=your-secret-key-here-change-in-production
+      - HOST=0.0.0.0
+      - PORT=8000
+    networks:
+      - lanlens-network
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  lanlens-network:
+    driver: bridge

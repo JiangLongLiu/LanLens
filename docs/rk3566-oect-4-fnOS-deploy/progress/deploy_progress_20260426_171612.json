@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-04-26T17:15:41.676999",
+    "step": "部署开始",
+    "status": "INFO",
+    "details": "开始RK3566部署流程"
+  },
+  {
+    "timestamp": "2026-04-26T17:15:42.318207",
+    "step": "构建镜像",
+    "status": "INFO",
+    "details": "开始构建Docker镜像"
+  },
+  {
+    "timestamp": "2026-04-26T17:15:47.352766",
+    "step": "构建镜像",
+    "status": "SUCCESS",
+    "details": "Docker镜像构建成功"
+  },
+  {
+    "timestamp": "2026-04-26T17:15:47.353766",
+    "step": "保存镜像",
+    "status": "INFO",
+    "details": "开始保存Docker镜像"
+  },
+  {
+    "timestamp": "2026-04-26T17:15:51.850836",
+    "step": "保存镜像",
+    "status": "SUCCESS",
+    "details": "Docker镜像保存成功"
+  },
+  {
+    "timestamp": "2026-04-26T17:15:51.851841",
+    "step": "上传镜像",
+    "status": "INFO",
+    "details": "开始上传镜像到远程主机"
+  },
+  {
+    "timestamp": "2026-04-26T17:16:12.161462",
+    "step": "上传镜像",
+    "status": "SUCCESS",
+    "details": "镜像上传成功"
+  },
+  {
+    "timestamp": "2026-04-26T17:16:12.162463",
+    "step": "加载远程镜像",
+    "status": "INFO",
+    "details": "开始在远程主机加载镜像"
+  }
+]

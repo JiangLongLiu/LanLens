@@ -1,0 +1,80 @@
+[
+  {
+    "timestamp": "2026-04-26T16:59:00.954539",
+    "step": "部署开始",
+    "status": "INFO",
+    "details": "开始RK3566部署流程"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:01.586594",
+    "step": "构建镜像",
+    "status": "INFO",
+    "details": "开始构建Docker镜像"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:08.035364",
+    "step": "构建镜像",
+    "status": "SUCCESS",
+    "details": "Docker镜像构建成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:08.036361",
+    "step": "保存镜像",
+    "status": "INFO",
+    "details": "开始保存Docker镜像"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:13.177498",
+    "step": "保存镜像",
+    "status": "SUCCESS",
+    "details": "Docker镜像保存成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:13.178499",
+    "step": "上传镜像",
+    "status": "INFO",
+    "details": "开始上传镜像到远程主机"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:37.033450",
+    "step": "上传镜像",
+    "status": "SUCCESS",
+    "details": "镜像上传成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:37.034443",
+    "step": "加载远程镜像",
+    "status": "INFO",
+    "details": "开始在远程主机加载镜像"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:40.213996",
+    "step": "加载远程镜像",
+    "status": "SUCCESS",
+    "details": "远程镜像加载成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:40.214999",
+    "step": "部署容器",
+    "status": "INFO",
+    "details": "开始部署容器"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:40.968145",
+    "step": "部署容器",
+    "status": "SUCCESS",
+    "details": "容器部署成功"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:40.968645",
+    "step": "验证部署",
+    "status": "INFO",
+    "details": "开始验证部署"
+  },
+  {
+    "timestamp": "2026-04-26T16:59:41.464553",
+    "step": "验证部署",
+    "status": "ERROR",
+    "details": "部署验证失败"
+  }
+]

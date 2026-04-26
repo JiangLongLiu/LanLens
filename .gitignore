@@ -42,3 +42,4 @@ docker-compose.override.yml
 
 # Data volume (local dev)
 data/
+docs/rk3566-oect-4-fnOS-deploy/lanlens_rk3566.tar
