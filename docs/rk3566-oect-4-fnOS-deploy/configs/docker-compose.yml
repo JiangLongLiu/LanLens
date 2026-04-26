@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=lanlens
-      - POSTGRES_PASSWORD=lanlens_secure_password
+      - POSTGRES_PASSWORD=g7vQwizPQSp9gA419xU4
       - POSTGRES_DB=lanlens
       # 内存优化配置
       - POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C.UTF-8
@@ -63,10 +63,8 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "26565:7765"  # 后端API端口（映射到容器内的7765端口）
-      - "26563:3000"  # 前端开发服务器端口 (如果需要)
+      - "26565:7765"  # HTTP入口（nginx托管前端 + API反向代理）
     volumes:
-      - ./data:/data  # 数据文件
       - ./config:/app/backend/config  # 配置文件
       - /var/run/docker.sock:/var/run/docker.sock  # 用于监控其他容器 (可选)
     environment:
@@ -75,20 +73,18 @@ services:
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
       - POSTGRES_USER=lanlens
-      - POSTGRES_PASSWORD=lanlens_secure_password
+      - POSTGRES_PASSWORD=g7vQwizPQSp9gA419xU4
       - POSTGRES_DB=lanlens
       # 安全配置
-      - SECRET_KEY=your-secret-key-here-change-in-production
+      - SECRET_KEY=TSM12Z88drbhNktJcmbO08f03XUuJkSrfjY5uhOeZ7w=
       # 网络配置
-      - HOST=0.0.0.0
-      - PORT=8000
       - TZ=Asia/Shanghai
     networks:
       - lanlens-network
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:7765/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
