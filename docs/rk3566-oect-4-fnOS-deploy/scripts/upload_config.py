@@ -8,8 +8,13 @@ from pathlib import Path
 
 # 配置
 PASSWORD_CSV = Path(r"E:\Qoder_workspace\LanLens\docs\rk3566-oect-4-fnOS-deploy\password.csv")
-COMPOSE_FILE = Path(r"E:\Qoder_workspace\LanLens\docs\rk3566-oect-4-fnOS-deploy\configs\docker-compose.yml")
-REMOTE_PATH = "/vol1/docker/mycontainers/lanLens/docker-compose.yml"
+CONFIG_DIR = Path(r"E:\Qoder_workspace\LanLens\docs\rk3566-oect-4-fnOS-deploy\configs")
+REMOTE_DIR = "/vol1/docker/mycontainers/lanLens"
+
+FILES_TO_UPLOAD = [
+    ("docker-compose.yml", "docker-compose.yml"),
+    (".env", ".env"),
+]
 
 def load_credentials():
     with open(PASSWORD_CSV, 'r', encoding='utf-8') as f:
@@ -22,7 +27,7 @@ def load_credentials():
                 'port': int(row['SSH端口'])
             }
 
-def upload_file():
+def upload_files():
     creds = load_credentials()
     
     print(f"连接到 {creds['ip']}...")
@@ -31,13 +36,20 @@ def upload_file():
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     ssh.connect(creds['ip'], creds['port'], creds['username'], creds['password'])
     
-    print(f"上传文件: {COMPOSE_FILE.name}")
-    
     with SCPClient(ssh.get_transport()) as scp:
-        scp.put(str(COMPOSE_FILE), REMOTE_PATH)
+        for local_name, remote_name in FILES_TO_UPLOAD:
+            local_path = CONFIG_DIR / local_name
+            remote_path = f"{REMOTE_DIR}/{remote_name}"
+            
+            if not local_path.exists():
+                print(f"警告: {local_name} 不存在，跳过")
+                continue
+            
+            print(f"上传文件: {local_name}")
+            scp.put(str(local_path), remote_path)
     
     print("上传完成!")
     ssh.close()
 
 if __name__ == "__main__":
-    upload_file()
+    upload_files()
