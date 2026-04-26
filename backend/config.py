@@ -7,6 +7,12 @@ class Settings(BaseSettings):
     secret_key: str = ""
     default_admin_password: str = "admin"
     db_path: str = "/data/lanlens.db"
+    # PostgreSQL configuration (used when DATABASE_URL is not set)
+    postgres_host: str = "postgres"
+    postgres_port: int = 5432
+    postgres_user: str = "lanlens"
+    postgres_password: str = "lanlens"
+    postgres_db: str = "lanlens"
     access_token_expire_minutes: int = 480  # 8 hours
     refresh_token_expire_days: int = 7
     algorithm: str = "HS256"

@@ -35,6 +35,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     gcc \
     python3-dev \
+    libpq5 \
   && rm -f /etc/nginx/sites-enabled/default \
   && pip install --no-cache-dir --upgrade pip \
   && pip install --no-cache-dir -r /tmp/requirements.txt \

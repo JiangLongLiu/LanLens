@@ -17,6 +17,14 @@
 - 工作目录: /vol1/docker/mycontainers/lanLens
 - 镜像存储: /vol1/docker/mycontainers/from_buildx
 
+### 数据库架构
+- **数据库类型**: PostgreSQL 17 (Alpine 镜像)
+- **内存配置**: 针对 4GB 内存优化
+  - PostgreSQL 容器: 256MB-512MB
+  - LanLens 容器: 384MB-768MB
+  - 系统预留: ~1GB
+- **数据持久化**: Docker Volume (postgres_data)
+
 ## 部署流程设计
 
 ### 阶段一: 准备工作

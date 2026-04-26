@@ -269,7 +269,7 @@ class RK3566Deployer:
     def save_image(self):
         """保存Docker镜像为tar文件"""
         print("保存Docker镜像...")
-        image_tar = DEPLOY_DIR / "lanlens_rk3566.tar"
+        image_tar = DEPLOY_DIR / "lanlens_rk3566-sqlite.tar"
         
         try:
             result = subprocess.run(
@@ -306,7 +306,7 @@ class RK3566Deployer:
         """在远程主机加载镜像"""
         print("在远程主机加载镜像...")
         
-        image_filename = "lanlens_rk3566.tar"
+        image_filename = "lanlens_rk3566-sqlite.tar"
         remote_image_path = f"{REMOTE_IMAGE_DIR}/{image_filename}"
         
         success, output = self.run_remote_command(f"docker load -i {remote_image_path}")

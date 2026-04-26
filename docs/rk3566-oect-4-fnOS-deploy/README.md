@@ -87,6 +87,47 @@ IP地址,用户名,密码,SSH端口,备注
 
 定义了LanLens容器的运行配置，包括端口映射、卷挂载、环境变量等。
 
+#### 数据库配置
+
+本项目使用 **PostgreSQL 17** 作为数据库后端，针对 RK3566 4GB 内存进行了优化：
+
+- **PostgreSQL 服务**: 使用 `postgres:17-alpine` 镜像
+- **内存优化**: 
+  - shared_buffers: 256MB
+  - effective_cache_size: 1GB
+  - work_mem: 16MB
+  - max_connections: 50
+- **容器资源限制**:
+  - PostgreSQL 容器: 最大 512MB，预留 256MB
+  - LanLens 容器: 最大 768MB，预留 384MB
+
+#### 数据库连接参数
+
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| POSTGRES_HOST | postgres | PostgreSQL 主机名 |
+| POSTGRES_PORT | 5432 | PostgreSQL 端口 |
+| POSTGRES_USER | lanlens | 数据库用户名 |
+| POSTGRES_PASSWORD | lanlens_secure_password | 数据库密码 |
+| POSTGRES_DB | lanlens | 数据库名称 |
+
+> ⚠️ **安全提示**: 生产环境请务必修改默认密码！
+
+## 数据迁移
+
+### 从 SQLite 迁移到 PostgreSQL
+
+如果之前使用 SQLite，需要迁移数据：
+
+1. 备份现有数据：
+```bash
+python scripts/ssh_command.py "cp -r /vol1/docker/mycontainers/lanLens/data /vol1/docker/mycontainers/lanLens/data_backup"
+```
+
+2. 部署新版本后，数据会自动初始化到 PostgreSQL
+
+3. 如需导入旧数据，请使用数据库迁移工具
+
 ## 安全注意事项
 
 - 请妥善保管password.csv文件，不要提交到版本控制系统

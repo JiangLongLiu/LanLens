@@ -1,22 +1,88 @@
 version: '3.8'
 
 services:
+  # PostgreSQL 17 数据库 - 针对 RK3566 4GB 内存优化
+  postgres:
+    image: postgres:17-alpine
+    container_name: lanlens-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=lanlens
+      - POSTGRES_PASSWORD=lanlens_secure_password
+      - POSTGRES_DB=lanlens
+      # 内存优化配置
+      - POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C.UTF-8
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "effective_cache_size=1GB"
+      - "-c"
+      - "maintenance_work_mem=64MB"
+      - "-c"
+      - "work_mem=16MB"
+      - "-c"
+      - "max_connections=50"
+      - "-c"
+      - "random_page_cost=1.1"
+      - "-c"
+      - "effective_io_concurrency=200"
+      - "-c"
+      - "wal_buffers=8MB"
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+      - "-c"
+      - "min_wal_size=32MB"
+      - "-c"
+      - "max_wal_size=256MB"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    networks:
+      - lanlens-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lanlens -d lanlens"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    # 内存限制 - 预留约 1GB 给系统和其他容器
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  # LanLens 主应用
   lanlens:
     image: lanlens:rK3566
     container_name: lanlens
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     ports:
       - "26565:7765"  # 后端API端口（映射到容器内的7765端口）
       - "26563:3000"  # 前端开发服务器端口 (如果需要)
     volumes:
-      - ./data:/data  # 数据库和数据文件（匹配Dockerfile中的VOLUME定义）
+      - ./data:/data  # 数据文件
       - ./config:/app/backend/config  # 配置文件
       - /var/run/docker.sock:/var/run/docker.sock  # 用于监控其他容器 (可选)
     environment:
-      - DB_PATH=/data/lanlens.db
+      # 启用 PostgreSQL
+      - POSTGRES_ENABLED=true
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=lanlens
+      - POSTGRES_PASSWORD=lanlens_secure_password
+      - POSTGRES_DB=lanlens
+      # 安全配置
       - SECRET_KEY=your-secret-key-here-change-in-production
+      # 网络配置
       - HOST=0.0.0.0
       - PORT=8000
+      - TZ=Asia/Shanghai
     networks:
       - lanlens-network
     security_opt:
@@ -26,7 +92,14 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 40s
+      start_period: 60s
+    # 内存限制
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+        reservations:
+          memory: 384M
 
 networks:
   lanlens-network:
